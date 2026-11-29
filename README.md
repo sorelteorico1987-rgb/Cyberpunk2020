@@ -1,35 +1,40 @@
 # NEON 2020 — Ecos de Night City
 
-Proyecto académico de Programación II en C# (.NET 10), inspirado en el universo de Cyberpunk 2020.
+Juego de rol narrativo por consola desarrollado en C# con .NET 10 como proyecto académico de Programación II.
 
-## Objetivo
-Demostrar abstracción, encapsulación, herencia, polimorfismo, validación de entradas y funcionamiento de un juego de rol narrativo por consola.
+## Funcionalidades
+- Tres roles jugables: Mercenario, Netrunner y Arreglador.
+- Cuatro capítulos con decisiones, pruebas de habilidad y combate por turnos.
+- Gestión de inventario, recursos y progreso mediante archivos JSON.
+- Tres desenlaces narrativos y final por derrota.
+- Validación de entradas y autopruebas.
 
-## Ejecutar
+## Requisitos y ejecución
+Se requiere .NET SDK 10. Desde la raíz del repositorio:
 
 ```bash
 dotnet run
 ```
 
-## Autopruebas
+## Arquitectura
+| Directorio | Responsabilidad |
+|---|---|
+| Modelo | Entidades, personajes y estado |
+| Motores | Narrativa, combate y reglas |
+| Servicios | Entrada, dados, persistencia y pruebas |
+| Diagramas | Diagramas UML en formato DOT |
 
+## Verificación
 ```bash
 dotnet run -- --autoprueba
 ```
+Resultado observado en Windows: **15 pruebas correctas, 0 fallidas**. La cobertura manual de todas las rutas narrativas queda pendiente de documentar.
 
-## Entrega
-- Alumno: [Completar]
-- Profesor: [Completar]
-- Grupo: [Completar]
-- Fecha de entrega: 9 de diciembre de 2026
+## Documentación
+- [Descripción técnica](ENTREGA-PROFESOR.md)
+- [Plan de pruebas](PLAN-DE-PRUEBAS.md)
+- [UML de personajes](Diagramas/UML-Personajes.dot)
+- [UML de motores](Diagramas/UML-Motores.dot)
 
-## Rúbrica
-- Coherencia temática (20 puntos)
-- Abstracción y diagramas UML (15 puntos)
-- Encapsulación (15 puntos)
-- Herencia (15 puntos)
-- Polimorfismo (15 puntos)
-- Funcionamiento sin errores (10 puntos)
-- Validación de entradas (10 puntos)
-
-**Estado de verificación:** pendiente de compilar y ejecutar en un equipo con .NET SDK 10. La historia es original, inspirada en la ambientación del juego de rol de Mike Pondsmith.
+## Créditos
+Proyecto académico realizado con asistencia de ChatGPT (OpenAI). Ambientación inspirada en Cyberpunk 2020, de Mike Pondsmith y R. Talsorian Games. Historia original y reglas adaptadas con fines educativos; proyecto no oficial.
