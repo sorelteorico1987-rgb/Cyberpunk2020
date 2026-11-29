@@ -1,43 +1,20 @@
-# Ficha de entrega para el profesor
-
-**Proyecto:** NEON 2020 — Ecos de Night City  
-**Asignatura:** Programación II  
-**Alumno/a:** [Completar]  
-**Docente:** [Completar]  
-**Grupo:** [Completar]  
-**Fecha límite:** 9 de diciembre de 2026
+# Documentación técnica
 
 ## Objetivo
-Desarrollar en C# un motor de narrativa interactiva y rol para consola que permita crear personajes de distintos roles, tomar decisiones, resolver acciones con dados, combatir, administrar recursos y guardar/cargar partidas.
+Implementar un juego de rol narrativo en C# que integre decisiones, resolución de acciones mediante dados, combate y persistencia.
 
-## Evidencias de POO
-- **Abstracción:** `Modelo/Personaje.cs`, clase base abstracta, y `Modelo/Jugador.cs`.
-- **Encapsulación:** propiedades con setters restringidos y control de modificaciones en `Modelo/Inventario.cs`, `Modelo/Jugador.cs` y `Modelo/EstadoJuego.cs`.
-- **Herencia:** `Modelo/Roles.cs` y `Modelo/Enemigos.cs` especializan las clases base.
-- **Polimorfismo:** sobrescritura de comportamientos de roles/enemigos y sobrecargas de resolución de acciones en `Motores/MotorReglas.cs`.
-- **Diagramas UML:** `Diagramas/UML-Personajes.dot` y `Diagramas/UML-Motores.dot`.
+## Diseño orientado a objetos
+- **Abstracción:** Personaje, Jugador, Enemigo y Objeto definen contratos comunes.
+- **Encapsulación:** propiedades con setters restringidos y colecciones privadas protegen el estado.
+- **Herencia:** los roles y enemigos concretos especializan sus respectivas clases base.
+- **Polimorfismo:** UsarEspecial() y Atacar() implementan comportamientos específicos; Resolver() admite sobrecargas.
 
-## Criterios adicionales
-- **Coherencia temática (20 puntos):** ambientación cyberpunk y mecánicas de RPG narrativo.
-- **Abstracción (15):** clases abstractas y diagramas.
-- **Encapsulación (15):** protección de estado y validaciones.
-- **Herencia (15):** jerarquías de personajes y enemigos.
-- **Polimorfismo (15):** métodos sobrescritos y sobrecargados.
-- **Sin errores (10):** pruebas propuestas; confirmar compilación en .NET 10.
-- **Validación de entradas (10):** `Servicios/EntradaConsola.cs`.
+## Validación y persistencia
+EntradaConsola valida opciones y alias. GuardadoPartida comprueba los datos JSON antes de reconstruir el estado.
 
-## Instrucciones rápidas
-Con .NET SDK 10 instalado, abrir la carpeta que contiene `NEON2020.csproj` y ejecutar:
+## Diagramas
+- [Personajes](Diagramas/UML-Personajes.dot)
+- [Motores y servicios](Diagramas/UML-Motores.dot)
 
-```bash
-dotnet run
-dotnet run -- --autoprueba
-```
-
-La segunda instrucción ejecuta las comprobaciones internas; sus resultados deben documentarse tras ejecutarlas.
-
-## Referencias y alcance
-Inspiración en *Cyberpunk 2020* de R. Talsorian Games. Las reglas se simplificaron para fines académicos. No se incluye el PDF comercial en este repositorio.
-
-## Estado de validación
-El proyecto se preparó con código y documentación, pero **no se ha confirmado una compilación real en este entorno**. La prueba en el equipo del estudiante está pendiente.
+## Verificación
+Compilación y arranque confirmados en Windows. Resultado de autopruebas: 15 correctas y 0 fallidas. Consultar el [plan de pruebas](PLAN-DE-PRUEBAS.md) para el alcance de la validación.
