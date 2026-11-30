@@ -1,5 +1,5 @@
 digraph UML_Motores {
-  graph [label="NEON 2020 - UML de clases: motores y servicios", labelloc=t, rankdir=TB, nodesep=0.55, ranksep=0.85, splines=polyline];
+  graph [label="NEON 2020 - UML de clases: motores y servicios", labelloc=t, rankdir=TB, nodesep=0.55, ranksep=0.85, splines=polyline, bgcolor="white"];
   node [shape=record, fontname="Arial", fontsize=11];
   edge [fontname="Arial", fontsize=9];
   Program [label="{Program (static)|- Main(args: string[]): int}"];
@@ -15,7 +15,7 @@ digraph UML_Motores {
   DadoAleatorio [label="{DadoAleatorio|+ Lanzar(caras: int): int}"];
   DadoFijo [label="{DadoFijo|- _resultado: int\l|+ Lanzar(caras: int): int}"];
   // Asociaciones navegables: referencias almacenadas en campos.
-  edge [style=solid, arrowhead=vee];
+  edge [style=solid, arrowhead=vee, color="#205b91", penwidth=1.6];
   MotorJuego -> MotorHistoria [label="_historia"];
   MotorJuego -> GuardadoPartida [label="_guardado"];
   MotorJuego -> EntradaConsola [label="_entrada"];
@@ -27,7 +27,7 @@ digraph UML_Motores {
   MotorCombate -> IDado [label="_dado"];
   MotorReglas -> IDado [label="_dado"];
   // Dependencias: uso temporal o creación, sin campo persistente.
-  edge [style=dashed, arrowhead=vee];
+  edge [style=dashed, arrowhead=vee, color="#555555"];
   Program -> MotorJuego [label="crea e inicia"];
   Program -> MotorHistoria [label="crea", constraint=false];
   Program -> MotorCombate [label="crea", constraint=false];
@@ -40,10 +40,17 @@ digraph UML_Motores {
   GuardadoPartida -> EstadoJuego [label="usa"];
   GuardadoPartida -> PartidaDto [label="serializa"];
   // Realización de interfaz: triángulo hueco hacia IDado.
-  edge [style=dashed, arrowhead=empty];
+  edge [style=dashed, arrowhead=empty, color="#19734a", penwidth=2];
   DadoAleatorio -> IDado [label="implementa", constraint=false];
   DadoFijo -> IDado [label="implementa", constraint=false];
-  {rank=same; IDado; DadoAleatorio; DadoFijo;}
-  Leyenda [shape=note, label="Linea continua + punta abierta: asociacion navegable\nLinea discontinua + punta abierta: dependencia\nLinea discontinua + triangulo hueco: realizacion de interfaz\nNo hay herencia entre los motores.\nVista parcial: se omiten tipos auxiliares y clases de personajes."];
+  {rank=same; DadoAleatorio; DadoFijo;}
+  IDado -> DadoAleatorio [style=invis];
+  IDado -> DadoFijo [style=invis];
+  Exception [label="{Exception (.NET)}"];
+  FinEntradaException [label="{FinEntradaException}"];
+  FinEntradaException -> Exception [style=solid, arrowhead=empty, color="#a13b28", penwidth=2];
+  EntradaConsola -> FinEntradaException [style=dashed, arrowhead=vee, color="#555555", label="lanza"];
+  {rank=source; Program;}
+  Leyenda [shape=note, label="Azul: asociacion navegable\nGris discontinuo: dependencia\nVerde discontinuo + triangulo hueco: realizacion de interfaz\nRojo continuo + triangulo hueco: herencia\nNo hay herencia entre los motores.\nVista parcial: se omiten tipos auxiliares y clases de personajes."];
   IDado -> Leyenda [style=invis];
 }
